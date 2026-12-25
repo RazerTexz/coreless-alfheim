@@ -15,8 +15,6 @@ version = "1.7" // Versioning must follow Ragnarök versioning convention: https
 
 val id = project.name.lowercase()
 
-val redCoreVersion = "0.7.1"
-
 val mixinBooterVersion = "12.8"
 
 minecraft {
@@ -59,8 +57,6 @@ repositories {
 }
 
 dependencies {
-	implementation("dev.redstudio:Red-Core-MC:1.8-1.12-$redCoreVersion")
-
 	compileOnly(rfg.deobf("curse.maven:dynamic-lights-227874:2563244"))
 	compileOnly(rfg.deobf("curse.maven:fluidlogged-api-485654:3697254")) // Earliest support version (v1.7)
 
@@ -83,12 +79,10 @@ buildConfig {
 	buildConfigField("VERSION", project.version.toString())
 
 	// Versions
-	buildConfigField("RED_CORE_VERSION", redCoreVersion)
 	buildConfigField("MIXIN_BOOTER_VERSION", mixinBooterVersion)
 
 	// Loggers
 	buildConfigField("org.apache.logging.log4j.Logger", "LOGGER", "org.apache.logging.log4j.LogManager.getLogger(NAME)")
-	buildConfigField("dev.redstudio.redcore.logging.RedLogger", "RED_LOGGER", """new RedLogger(NAME, "https://linkify.cz/AlfheimBugReport", LOGGER)""")
 }
 
 // Set the toolchain version to decouple the Java we run Gradle with from the Java used to compile and run the mod
