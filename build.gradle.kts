@@ -15,7 +15,7 @@ version = "1.7" // Versioning must follow Ragnarök versioning convention: https
 
 val id = project.name.lowercase()
 
-val mixinBooterVersion = "12.8"
+val mixinBooterVersion = "11.18"
 
 minecraft {
 	mcVersion = "1.12.2"
